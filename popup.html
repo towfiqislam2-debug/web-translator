@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Web Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <img class="logo" src="icons/icon48.png" alt="">
+      <div class="brand">
+        <h1>Web Translator</h1>
+        <p class="host" id="host">…</p>
+      </div>
+      <button class="iconbtn" id="openShortcuts" title="Keyboard shortcuts" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></svg>
+      </button>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-text">
+        <p class="hero-title" id="heroTitle">Translate this page</p>
+        <p class="hero-sub" id="heroSub">Off</p>
+      </div>
+      <label class="switch" title="Alt + Shift + T">
+        <input type="checkbox" id="toggle">
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+      <div class="hero-actions" id="heroActions" hidden>
+        <button class="chipbtn" id="flip" type="button">Show original</button>
+      </div>
+    </section>
+
+    <p class="notice" id="notice" hidden></p>
+
+    <section class="block">
+      <p class="label">Quick pairs</p>
+      <div class="pairs" id="pairs">
+        <button type="button" class="pair" data-s="ar" data-t="en"><b>AR</b><i>→</i><b>EN</b></button>
+        <button type="button" class="pair" data-s="ar" data-t="bn"><b>AR</b><i>→</i><b>BN</b></button>
+        <button type="button" class="pair" data-s="en" data-t="ar"><b>EN</b><i>→</i><b>AR</b></button>
+        <button type="button" class="pair" data-s="auto" data-t="en"><b>ANY</b><i>→</i><b>EN</b></button>
+      </div>
+
+      <div class="langs">
+        <div class="field">
+          <span class="flabel">From</span>
+          <select id="source"></select>
+        </div>
+        <button class="swap" id="swap" type="button" title="Swap languages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h12l-3.5-3.5M17 17H5l3.5 3.5"/></svg>
+        </button>
+        <div class="field">
+          <span class="flabel">To</span>
+          <select id="target"></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="label">How it shows</p>
+      <div class="seg" id="mode">
+        <button type="button" data-v="smart">Smart</button>
+        <button type="button" data-v="replace">Replace text</button>
+        <button type="button" data-v="overlay">Overlay</button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+    </section>
+
+    <section class="block">
+      <p class="label">Engine</p>
+      <div class="seg" id="engine">
+        <button type="button" data-v="google">Online <small>best quality</small></button>
+        <button type="button" data-v="device">On-device <small>private</small></button>
+      </div>
+      <div class="device" id="device" hidden>
+        <p class="hint" id="deviceHint"></p>
+        <button type="button" class="primary small" id="download" hidden>Download model</button>
+        <div class="progress" id="progress" hidden><span id="bar"></span></div>
+      </div>
+    </section>
+
+    <section class="block toggles">
+      <label class="row"><input type="checkbox" id="always"><span id="alwaysLabel">Always translate this site</span></label>
+      <details>
+        <summary>More options</summary>
+        <label class="row"><input type="checkbox" id="hoverOriginal"><span>Hover translated text to see the original</span></label>
+        <label class="row"><input type="checkbox" id="selectionBubble"><span>Translate button when I select text</span></label>
+        <label class="row"><input type="checkbox" id="showPill"><span>Floating control on the page</span></label>
+        <div class="row tools">
+          <button type="button" class="ghostbtn" id="clearCache">Clear saved translations</button>
+        </div>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <span><kbd>⌥</kbd><kbd>⇧</kbd><kbd>T</kbd> on / off</span>
+      <span><kbd>⌥</kbd><kbd>⇧</kbd><kbd>O</kbd> original</span>
+    </footer>
+  </main>
+  <script src="languages.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

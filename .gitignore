@@ -1,0 +1,6 @@
+# Client work: test copies of real Canva decks stay on this Mac only
+test/canva-like.html
+test/canva-slide*.html
+
+.DS_Store
+*.zip
