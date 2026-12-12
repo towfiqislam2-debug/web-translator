@@ -1143,6 +1143,7 @@
     scanSubtree(document.body);
     pruneTimer = setInterval(prune, 8000);
     hideTip();
+    if (self.WT_IMAGES) self.WT_IMAGES.pageOn();
   }
 
   function stop() {
@@ -1165,6 +1166,7 @@
     bgTimer = null;
     stopLayoutLoop();
     hideTip();
+    if (self.WT_IMAGES) self.WT_IMAGES.pageOff();
   }
 
   function restart() {
@@ -1633,6 +1635,9 @@
         openCard(msg.text || (sel ? sel.toString() : ''), near);
         return { ok: true };
       }
+      case 'translateImage':
+        if (self.WT_IMAGES) self.WT_IMAGES.translateSrc(msg.src);
+        return { ok: true };
       default: return null;
     }
   }
@@ -1651,7 +1656,16 @@
     }
     if ('showPill' in changes || 'target' in changes) updatePill();
     if ('hoverOriginal' in changes && !settings.hoverOriginal) hideTip();
+    if (self.WT_IMAGES && ['source', 'target', 'engine', 'autoImages'].some((k) => k in changes)) self.WT_IMAGES.settingsChanged();
   });
+
+  // Shared with images.js, which translates the text inside pictures.
+  self.WT_PAGE = {
+    isOn: () => running,
+    settings: () => settings,
+    translateGroups,
+    fontStack,
+  };
 
   // ------------------------------------------------------------ boot
 

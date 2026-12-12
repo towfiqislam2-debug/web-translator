@@ -211,6 +211,7 @@ async function translateText(text, sl, tl) {
 
 // ---------- messages ----------
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg && msg.target === 'offscreen') return false; // for the OCR page, not us
   (async () => {
     try {
       if (msg.type === 'translateGroups') {
@@ -225,6 +226,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           if (chrome.action.setBadgeTextColor) await chrome.action.setBadgeTextColor({ tabId, color: '#FFFFFF' });
         }
         sendResponse({ ok: true });
+      } else if (msg.type === 'ocrImage') {
+        sendResponse(await ocrImage(sender, msg));
       } else if (msg.type === 'sampleColors') {
         sendResponse({ ok: true, cards: await sampleColors(sender, msg) });
       } else if (msg.type === 'broadcast') {
@@ -308,6 +311,72 @@ function dominantColor(px) {
   return best && bestN >= px.length * 0.5 ? best : null;
 }
 
+// ---------- text in pictures ----------
+// The reading happens in a hidden offscreen page (service workers can't run
+// Tesseract's web worker). It loads the picture itself; when the site won't
+// hand the file over, we use a screenshot of the picture as it shows on screen.
+let offscreenOpening = null;
+async function ensureOffscreen() {
+  if (chrome.offscreen.hasDocument && (await chrome.offscreen.hasDocument())) return;
+  if (!offscreenOpening) {
+    offscreenOpening = chrome.offscreen.createDocument({
+      url: 'offscreen.html',
+      reasons: ['WORKERS'],
+      justification: 'Reads the text inside pictures on this computer.',
+    }).catch((e) => { if (!/single offscreen/i.test(e.message || '')) throw e; })
+      .finally(() => { offscreenOpening = null; });
+  }
+  await offscreenOpening;
+}
+
+async function blobToDataUrl(blob) {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return `data:${blob.type || 'image/png'};base64,${btoa(bin)}`;
+}
+
+async function screenshotOf(sender, rect) {
+  const tab = sender.tab;
+  if (!tab || !rect) throw new Error('not visible');
+  const [shown] = await chrome.tabs.query({ active: true, windowId: tab.windowId });
+  if (!shown || shown.id !== tab.id) throw new Error('not visible');
+  const url = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+  const bmp = await createImageBitmap(await (await fetch(url)).blob());
+  const s = bmp.width / rect.vw;
+  const x = Math.max(0, Math.round(rect.x * s)), y = Math.max(0, Math.round(rect.y * s));
+  const w = Math.min(bmp.width - x, Math.round(rect.w * s)), h = Math.min(bmp.height - y, Math.round(rect.h * s));
+  if (w < 8 || h < 8) throw new Error('The picture is off screen');
+  const canvas = new OffscreenCanvas(w, h);
+  canvas.getContext('2d').drawImage(bmp, x, y, w, h, 0, 0, w, h);
+  return blobToDataUrl(await canvas.convertToBlob({ type: 'image/png' }));
+}
+
+async function askOffscreen(url, langs) {
+  await ensureOffscreen();
+  const res = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'ocr', url, langs });
+  if (!res || !res.ok) throw new Error((res && res.error) || 'Could not read the picture');
+  return res.result;
+}
+
+async function ocrImage(sender, msg) {
+  let first = null;
+  if (msg.src && !/^blob:/.test(msg.src)) {
+    try {
+      return { ok: true, result: await askOffscreen(msg.src, msg.langs), from: 'file' };
+    } catch (e) { first = e; }
+  }
+  if (msg.dataUrl) {
+    try { return { ok: true, result: await askOffscreen(msg.dataUrl, msg.langs), from: 'file' }; } catch (e) { first = first || e; }
+  }
+  try {
+    const shot = await screenshotOf(sender, msg.rect);
+    return { ok: true, result: await askOffscreen(shot, msg.langs), from: 'screen' };
+  } catch (e) {
+    return { ok: false, error: (first && first.message) || e.message || String(e) };
+  }
+}
+
 // ---------- toggling a tab ----------
 async function ensureInjected(tabId) {
   try {
@@ -315,7 +384,7 @@ async function ensureInjected(tabId) {
     return true;
   } catch {
     try {
-      await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, files: ['languages.js', 'content.js'] });
+      await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, files: ['languages.js', 'content.js', 'images.js'] });
       return true;
     } catch {
       return false;
@@ -357,11 +426,16 @@ async function rebuildMenus() {
   });
   await make({ id: 'wt-selection', title: `Translate “%s” to ${langName(target)}`, contexts: ['selection'] });
   await make({ id: 'wt-page', title: 'Translate this page on / off', contexts: ['page'] });
+  await make({ id: 'wt-image', title: `Translate text in this picture to ${langName(target)}`, contexts: ['image'] });
 }
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (!tab || tab.id == null) return;
   if (info.menuItemId === 'wt-page') toggleTab(tab.id);
+  if (info.menuItemId === 'wt-image') {
+    if (!(await ensureInjected(tab.id))) return;
+    chrome.tabs.sendMessage(tab.id, { type: 'translateImage', src: info.srcUrl }, { frameId: info.frameId || 0 }).catch(() => {});
+  }
   if (info.menuItemId === 'wt-selection') {
     if (!(await ensureInjected(tab.id))) return;
     chrome.tabs.sendMessage(tab.id, { type: 'translateSelection', text: info.selectionText }, { frameId: info.frameId || 0 }).catch(() => {});

@@ -148,6 +148,7 @@ function render() {
   $('hoverOriginal').checked = !!settings.hoverOriginal;
   $('selectionBubble').checked = !!settings.selectionBubble;
   $('showPill').checked = !!settings.showPill;
+  $('autoImages').checked = !!settings.autoImages;
 }
 
 function escapeHtml(s) {
@@ -254,7 +255,7 @@ function wire() {
     await save({ sites });
     if (e.target.checked && (!page || !page.active)) setActive(true);
   });
-  for (const id of ['hoverOriginal', 'selectionBubble', 'showPill']) {
+  for (const id of ['hoverOriginal', 'selectionBubble', 'showPill', 'autoImages']) {
     $(id).addEventListener('change', (e) => save({ [id]: e.target.checked }));
   }
   $('clearCache').addEventListener('click', async (e) => {

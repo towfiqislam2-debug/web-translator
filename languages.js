@@ -122,6 +122,7 @@
     hoverOriginal: true,
     selectionBubble: true,
     showPill: true,
+    autoImages: false, // read and translate pictures by themselves
     sites: {}, // hostname -> { auto: true }
   };
 
