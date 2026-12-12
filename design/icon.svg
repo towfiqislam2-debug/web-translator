@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#103149"/><stop offset="1" stop-color="#030A12"/>
+    </linearGradient>
+    <linearGradient id="aq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#CBF0F8"/><stop offset=".45" stop-color="#48CBE4"/><stop offset="1" stop-color="#0277B6"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feColorMatrix in="b" values="0 0 0 0 0.28  0 0 0 0 0.8  0 0 0 0 0.9  0 0 0 .55 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="url(#bg)"/>
+  <rect x="2.75" y="2.75" width="122.5" height="122.5" rx="29.25" fill="none" stroke="#CBF0F8" stroke-opacity=".2" stroke-width="1.5"/>
+  <path d="M27 22h40a11 11 0 0 1 11 11v26a11 11 0 0 1-11 11H41l-13 11V70h-1a11 11 0 0 1-11-11V33a11 11 0 0 1 11-11z"
+        fill="#CBF0F8" fill-opacity=".13" stroke="#CBF0F8" stroke-opacity=".45" stroke-width="2.5"/>
+  <text x="50" y="55" font-family="Geeza Pro, 'Noto Naskh Arabic', serif" font-weight="700" font-size="29" fill="#CBF0F8" text-anchor="middle">ع</text>
+  <g filter="url(#glow)">
+    <path d="M61 50h40a11 11 0 0 1 11 11v26a11 11 0 0 1-11 11h-1v11l-13-11H61a11 11 0 0 1-11-11V61a11 11 0 0 1 11-11z" fill="url(#aq)"/>
+  </g>
+  <text x="81" y="87.5" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="35" fill="#03045E" text-anchor="middle">A</text>
+</svg>
