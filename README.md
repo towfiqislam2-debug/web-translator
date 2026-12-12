@@ -1,12 +1,40 @@
+<p align="center"><img src="docs/icon-256.png" width="96" alt="Web Translator icon"></p>
+
 # Web Translator
 
-A Chrome extension that lets you read any page in English, Bangla or Arabic, Canva designs included. Turn it on and the text on the page switches to your language. Turn it off and everything goes back exactly as it was.
+**A free Chrome extension that translates any web page between Arabic, English and Bangla, and works inside Canva without breaking your design.**
+
+Made for designers, marketers, video editors and agencies who work with Arabic clients but read English or Bangla. Open a client's Arabic Canva deck, flip one switch, and read every slide in your language. The layout, alignment and photos stay exactly where they were. Turn it off and the page is back to the original, untouched.
+
+| Before | After |
+| --- | --- |
+| ![Arabic slide in Canva](docs/canva-before.webp) | ![Same slide translated to English](docs/canva-after.webp) |
+
+## Features
+
+* **Arabic, English and Bangla** in every direction, plus quick pairs: AR → EN, AR → BN, EN → AR and ANY → EN. Many more languages are in the list.
+* **Works on Canva and other editors.** Overlay mode draws each translated line exactly over its original line, with the same alignment, size and page colour, and never types anything into your design. Your client's file can't be changed by accident.
+* **Keeps the layout.** Right aligned Arabic stays right aligned, list numbers are kept, headings stay the same size as each other, and longer translations use empty space first, then shrink a little, never covering photos, lines or other text.
+* **Replace mode for normal websites.** Articles, dashboards and email read as if they were written in your language. Hover any line to see the original.
+* **Peek at the original** any time: hold Option (Alt), use the floating pill, or press Option + Shift + O.
+* **Translate a selection.** Select any text for a small translate button, or right click → Translate. You get a card with a Copy button.
+* **Always translate a site.** Tick it once and that site (for example canva.com) translates by itself every time.
+* **Live updates.** Edit a text box or scroll to new content and the translation follows.
+* **Two engines.** Online (Google Translate, best quality) or On-device (Chrome's built-in translator, text never leaves your computer).
+* **Fast.** Translations are saved on your computer, so pages you've seen before translate instantly.
+* **Keyboard shortcuts:** Option + Shift + T turns it on or off.
+* **Free and open source** under the MIT license. No account and no ads, and the extension collects nothing about you.
+
+## Download
+
+* **Easiest:** download the ready zip from [towfiqislam.com/web-translator](https://towfiqislam.com/web-translator).
+* **From GitHub:** click the green **Code** button → **Download ZIP**, then unzip it.
 
 ## Install (2 minutes, one time)
 
 1. Open Chrome and go to `chrome://extensions`
 2. Switch on **Developer mode** (top right corner).
-3. Click **Load unpacked** and choose this folder: `web-translator` (on GitHub: **Code → Download ZIP**, unzip it, then pick the unzipped folder)
+3. Click **Load unpacked** and choose the unzipped `web-translator` folder.
 4. Click the puzzle icon in the toolbar and pin **Web Translator**, so its icon stays visible.
 
 If you edit any file later, press the round **reload** arrow on the extension's card in `chrome://extensions`, then reload the pages you had open.
