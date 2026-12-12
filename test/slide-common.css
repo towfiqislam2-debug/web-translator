@@ -1,0 +1,11 @@
+body { margin: 0; font-family: -apple-system, 'Segoe UI', sans-serif; background: #ebecf0; height: 100vh; overflow: hidden; }
+.stage { width: 810px; height: 460px; margin: 10px auto; position: relative; }
+.page { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(.42); transform-origin: 0 0; background: #fff; }
+.bglayer { position: absolute; inset: 0; background: #f6f4ee; }
+.el { position: absolute; }
+.el p { margin: 0; }
+.ar { font-family: 'Geeza Pro', 'Noto Naskh Arabic', sans-serif; color: #4a4c35; }
+.en { font-family: -apple-system, 'Helvetica Neue', sans-serif; letter-spacing: .02em; }
+.shape { position: absolute; background: #e9ebdd; border-radius: 48px; }
+.photo { position: absolute; background: #1d3a26; }
+.rule { position: absolute; height: 2px; background: #4a4c35; }

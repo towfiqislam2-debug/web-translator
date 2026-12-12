@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo slide for the product page picture</title>
+<style>
+  html,body{margin:0;height:100%;background:#ebecf0;font-family:-apple-system,'Helvetica Neue',sans-serif}
+  .page{position:absolute;inset:0;background:#fff}
+  .bg{position:absolute;inset:0;background:#f6f3ec}
+  .photo{position:absolute;left:70px;top:70px;width:560px;height:760px;border-radius:6px;background-color:#22402c;background-image:linear-gradient(160deg,#2d5238,#163021)}
+  .cup{position:absolute;bottom:90px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#6b3f22 0 38%,#f2e9dc 40% 62%,transparent 64%)}
+  .el{position:absolute}
+  .el p{margin:0}
+  .ar{font-family:'Geeza Pro','Noto Naskh Arabic',sans-serif;color:#41432f}
+  .label{font:600 17px/1.3 -apple-system,sans-serif;letter-spacing:.16em;color:#6b6d58}
+  .shape{position:absolute;left:840px;top:640px;width:680px;height:170px;border-radius:28px;background:#e5e8d6}
+  .rule{position:absolute;left:700px;right:80px;top:180px;height:2px;background:#41432f}
+</style></head>
+<body>
+  <div class="page">
+    <div class="bg" data-screen-bg></div>
+    <div class="photo"><div class="cup" style="left:80px"></div><div class="cup" style="left:220px;bottom:130px"></div><div class="cup" style="left:360px"></div></div>
+    <div class="el label" style="right:80px;top:120px">PAGE 03 | CONTENT PLAN</div>
+    <div class="rule"></div>
+    <div class="el ar" lang="ar" translate="no" style="left:700px;top:215px;width:820px;text-align:right">
+      <p dir="rtl" style="font-size:56px;font-weight:700;line-height:1.3">خطة المحتوى لشهر رمضان</p>
+    </div>
+    <div class="el ar" lang="ar" translate="no" style="left:700px;top:310px;width:820px;text-align:right">
+      <p dir="rtl" style="font-size:26px;line-height:1.6">حملة رقمية لمقهى الياسمين تركّز على الأجواء العائلية والحلويات الموسمية.</p>
+    </div>
+    <div class="el ar" lang="ar" translate="no" style="left:700px;top:390px;width:820px;text-align:right">
+      <p dir="rtl" style="font-size:32px;line-height:1.55">1. فكرة الحملة</p>
+      <p dir="rtl" style="font-size:32px;line-height:1.55">2. الجمهور المستهدف</p>
+      <p dir="rtl" style="font-size:32px;line-height:1.55">3. جدول النشر</p>
+      <p dir="rtl" style="font-size:32px;line-height:1.55">4. الميزانية</p>
+    </div>
+    <div class="shape"></div>
+    <div class="el ar" lang="ar" translate="no" style="left:880px;top:668px;width:600px;text-align:center">
+      <p dir="rtl" style="font-size:34px;font-weight:700;line-height:1.4;color:#7a1f2b">عرض خاص</p>
+      <p dir="rtl" style="font-size:28px;line-height:1.5">قهوة مجانية مع كل حلوى</p>
+    </div>
+  </div>
+<script src="shim.js"></script>
+<script src="../languages.js"></script>
+<script>WT_LANG.isEditorHost = () => true;</script>
+<script>__shim.setRole('bg')</script>
+<script src="../background.js"></script>
+<script>
+  // For the website picture: Google's own answers, fetched beforehand, so the
+  // render needs no network. Everything else is the real extension.
+  const DEMO = {"خطة المحتوى لشهر رمضان": "Content plan for Ramadan", "حملة رقمية لمقهى الياسمين تركّز على الأجواء العائلية والحلويات الموسمية.": "A digital campaign for Al Yasmine Café focusing on the family atmosphere and seasonal desserts.", "1. فكرة الحملة": "1. Campaign idea", "2. الجمهور المستهدف": "2. Target audience", "3. جدول النشر": "3. Publication schedule", "4. الميزانية": "4. Budget", "عرض خاص": "Special offer", "قهوة مجانية مع كل حلوى": "Free coffee with every dessert"};
+  googleRequest = async (queries) => queries.map((q) => ({ text: DEMO[q] || q, lang: 'ar' }));
+</script>
+<script>__shim.setRole('content')</script>
+<script src="../content.js"></script>
+<script>if (location.hash === '#on') setTimeout(() => __shim.send({ type: 'setActive', on: true }), 50);</script>
+</body></html>

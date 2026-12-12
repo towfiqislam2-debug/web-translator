@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Test: Arabic article</title>
+<style>
+  body { margin: 0; font: 18px/1.8 'Geeza Pro', 'Noto Naskh Arabic', sans-serif; color: #1d1f22; background: #fbfaf7; }
+  nav { display: flex; gap: 22px; padding: 14px 40px; background: #1c3b2f; }
+  nav a { color: #e8f3ec; text-decoration: none; }
+  main { max-width: 760px; margin: 40px auto; padding: 0 24px; }
+  h1 { font-size: 34px; line-height: 1.4; margin: 0 0 10px; }
+  .meta { color: #6b6f75; font-size: 15px; }
+  blockquote { border-right: 4px solid #2f7d5c; margin: 24px 0; padding: 4px 18px; background: #eef6f1; }
+  button.cta { font: inherit; padding: 8px 18px; border-radius: 8px; border: 0; background: #2f7d5c; color: #fff; }
+  textarea { width: 100%; height: 70px; font: inherit; }
+  .spacer { height: 900px; }
+</style>
+</head>
+<body>
+  <nav><a href="#">الرئيسية</a><a href="#">المنتجات</a><a href="#">من نحن</a><a href="#">تواصل معنا</a></nav>
+  <main>
+    <h1>كيف تختار شاي الأعشاب المناسب لروتينك اليومي</h1>
+    <p class="meta">بقلم فريق التحرير · ٥ دقائق قراءة</p>
+    <p>يبحث الكثير من الناس عن مشروب دافئ يمنحهم الهدوء في نهاية اليوم. <strong>شاي الأعشاب</strong> خيار طبيعي خالٍ من الكافيين، ويمكن تحضيره في دقائق قليلة.</p>
+    <p>ابدأ بتحديد هدفك: هل تريد الاسترخاء، أم تحسين الهضم، أم مجرد مذاق لطيف؟ بعد ذلك اختر الخلطة التي تناسبك، وجرّبها لمدة أسبوع كامل.</p>
+    <h2>أشهر الأعشاب وفوائدها</h2>
+    <ul>
+      <li><b>البابونج:</b> يساعد على الاسترخاء قبل النوم.</li>
+      <li><b>النعناع:</b> منعش ويريح المعدة بعد الوجبات.</li>
+      <li><b>الزنجبيل:</b> دافئ ومناسب لأيام الشتاء الباردة.</li>
+    </ul>
+    <blockquote>نصيحة: لا تترك الأعشاب في الماء المغلي أكثر من سبع دقائق حتى لا يصبح الطعم مرًا.</blockquote>
+    <p>Some English text stays as it is when the target is English.</p>
+    <p><button class="cta">اطلب الآن</button></p>
+    <p>اكتب ملاحظتك هنا:</p>
+    <textarea>هذا النص داخل حقل كتابة ولا يجب ترجمته</textarea>
+    <p contenteditable="true">هذه فقرة قابلة للتحرير ولا يجب تغييرها في وضع الاستبدال</p>
+    <div class="spacer"></div>
+    <p id="far">هذه الفقرة بعيدة في أسفل الصفحة وتُترجم فقط عند الوصول إليها.</p>
+  </main>
+<script src="shim.js"></script>
+<script src="../languages.js"></script>
+<script>__shim.setRole('bg')</script>
+<script src="../background.js"></script>
+<script>__shim.setRole('content')</script>
+<script src="../content.js"></script>
+</body>
+</html>
